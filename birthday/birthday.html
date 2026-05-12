@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <audio id='song' src="fossilFuel.mp3"></audio>
+    <p class="hint-text">Click the candles for your real gift! ✨</p>
+    <div class="scene">
+        
+      <div class="cake-wrapper">
+        <div class="candle-row" onclick="blowOut()">
+            <div class="candle">
+            <div class="flame"></div>
+            <div class="stick"></div>
+            </div>
+             <div class="candle">
+            <div class="flame"></div>
+            <div class="stick"></div>
+            </div>
+             <div class="candle">
+            <div class="flame"></div>
+            <div class="stick"></div>
+            </div>
+            <div class="confetti-container">
+                <div class="confetti">    
+                </div>
+                <div class="confetti c2">    
+                </div>
+            </div>
+        </div>
+        <div class="layer top">
+             <div class="toppings">
+    <span class="strawberry">🍓</span>
+    <span class="strawberry">🍓</span>
+    <span class="strawberry">🍓</span>
+    <span class="strawberry">🍓</span>
+    <span class="strawberry">🍓</span>
+    <span class="strawberry">🍓</span>
+  </div>
+  <div class="top-cream">
+            <div class="drip-container">
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>   
+              <div class="drip"></div>
+              <div class="drip"></div>
+              <div class="drip"></div>  
+          </div>
+        </div>
+        </div>
+        <div class="cream-layer l1"></div>
+        <div class="layer middle"></div>
+        <div class="cream-layer l2"></div>
+        <div class="layer bottom"></div>
+        <div class="plate"></div>
+      </div>
+      <div class="message">Happy Birthday, Hamsini! 🎂</div>
+    </div>
+    <div id="envelope-wrapper">
+    <div class="envelope" onclick="openEn()">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter">Check this out...</div>
+        <div class="photo-preview">
+                <img src="fossilFuel.png" alt="preview">
+        </div>
+        <!-- The overlay IS the container for the full screen view -->
+       
+    </div>
+</div>
+ <div class="photo-overlay" id="fullScreenPhoto"onclick="closePhoto(event)">
+            <div class="photo-content">
+                <img src="fossilFuel.png" alt="gift">
+                <button class="close-btn" >✕</button>
+            </div>
+        </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

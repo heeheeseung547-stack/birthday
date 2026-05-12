@@ -1,0 +1,456 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fbe9ec;  
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.cake-wrapper {
+  display: flex;
+  flex-direction: column;   /* stack layers top to bottom */
+  align-items: center;      /* center each layer horizontally */
+  padding-bottom: 0;
+  gap: 0;
+  overflow: visible;
+  z-index: 2;
+}
+
+.layer {
+  height: 45px;             /* all layers same height */
+  border-radius: 8px;       /* soft rounded edges */
+}
+
+.top, .middle, .bottom {
+  width: 280px;
+  height: 55px;
+}
+.top {
+
+  background-color:rgb(105, 79, 62);   /* pick a color */
+}
+
+.middle {
+
+  background-color: rgb(144, 99, 66);
+}
+
+.bottom {
+
+  background-color:rgb(107, 82, 64);
+}
+.top-cream {
+  width: 290px;
+  height: 9px;          /* thicker so drips connect naturally */
+  background-color: rgb(243, 215, 190);
+  border-radius: 20px;
+  position: relative;    /* ← ADD THIS so drips position from here */
+  overflow: visible;
+  z-index: 2;
+
+  animation-delay: 0.3s;
+
+}
+.cream-layer {
+  width: 275px;          /* slightly wider than cake — cream squishes out */
+  height: 5px;
+  background-color:rgb(243, 215, 190);
+  border-radius: 20px;   /* soft blob shape */
+ 
+}
+.cream-layer.l1 {
+
+    animation-delay:0.5s;
+
+ }
+ .layer.middle {
+
+  animation-delay: 0.8s;
+
+}
+.cream-layer.l2{
+
+  animation-delay: 0.5s;
+
+}
+.layer.top {
+  position: relative;    /* needed so drips can position relative to it */
+   overflow: visible;
+  z-index: 2;
+  animation-delay: 1.2s;
+
+}
+.layer.bottom {
+  border-radius: 8px 8px 0 0;   /* flat bottom edge */
+
+  animation-delay: 0.4s;
+
+}
+.drip-container {
+  position: absolute;
+    top: 100%;             /* start right below the layer */
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;  /* drips grow downward */
+  z-index: 1;
+}
+.drip {
+  width: 16px;
+  background-color: rgb(243, 215, 190);
+  border-radius: 0 0 20px 20px;
+  position: relative;
+}
+.drip::before,
+.drip::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -1px;
+  background-color: transparent;
+}
+
+/* Left shoulder curve */
+.drip::before {
+  left: -10px;
+  border-radius: 0 10px 0 0;
+  box-shadow: 5px 0 0 0 rgb(243, 215, 190);
+}
+
+/* Right shoulder curve */
+.drip::after {
+  right: -10px;
+  border-radius: 10px 0 0 0;
+  box-shadow: -5px 0 0 0 rgb(243, 215, 190);
+}
+
+
+/* Now vary each drip's height */
+.drip:nth-child(1) { height: 20px; }
+.drip:nth-child(2) { height: 40px; }
+.drip:nth-child(3) { height: 15px; }
+.drip:nth-child(4) { height: 55px; }   /* tallest = most dramatic */
+.drip:nth-child(5) { height: 25px; }
+.drip:nth-child(6) { height: 35px; }
+.drip:nth-child(7) { height: 18px; }
+.drip:nth-child(2) { height: 40px; width: 18px; }   /* wider drips look heavier */
+.drip:nth-child(4) { height: 55px; width: 20px; }
+.toppings {
+  position: absolute;
+  top: -23px;            /* sit ON TOP of the layer */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 20px;
+}
+.plate {
+  width: 320px;
+  height: 10px;
+  background-color: #fff;
+  border-radius: 5px;
+
+  animation-delay: 0s;
+
+}
+.message {
+  margin-top: 30px;
+  font-size: 24px;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: #5a3e36;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(250, 242, 131, 0.966) ;
+  opacity: 0;
+  animation: messageReveal 1s ease-out forwards;
+  animation-delay: 2.5s;
+  z-index: 3;
+}
+.confetti-container{
+    position:absolute;
+    top:40%;
+    left:50%;
+    z-index: -1;
+}
+.confetti{
+    width:8px;
+    height:8px;
+    opacity: 0;
+    position: absolute;
+    animation: megaBurst 4s ease-out forwards;
+    animation-delay: 2.5s;
+}
+.confetti.c2{
+    animation-delay: 2.8s;
+    transform: rotate(45deg);
+}
+.candle-row{
+  display: flex;
+  gap: 59px;           /* space between candles */
+  justify-content: center;
+  margin-bottom: -2px;  /* sits just above the cake */
+  animation-delay: 1.6s;
+}
+.candle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stick {
+  width: 5.5px;
+  height: 40px;
+  border-radius: 2px;
+  background-color: #ed7c9c;   /* soft pink candle */
+}
+
+.flame {
+  width: 5px;
+  height: 14px;
+  background-color: #ffcc00;
+  border-radius: 70% 50% 40% 40%;   /* pointed top, round bottom */
+  box-shadow: 0 0 8px 4px rgba(254, 181, 55, 0.5);  /* warm glow ✨ */
+  animation: flicker 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scaleX(1)    scaleY(1);    opacity: 1; }
+  to   { transform: scaleX(0.85) scaleY(1.1);  opacity: 0.85; }
+}
+@keyframes fallDown{
+    0% {
+        transform: translateY(-500px) scaleY(1.2);
+        opacity: 0;
+    }
+    60%{
+        transform: translateY(0) scaleY(0.8);
+        opacity: 0.8;
+    }
+    80%{
+        transform: translateY(-10px) scaleY(1.05);
+    }
+     100% {
+        transform: translateY(0) scaleY(1);
+        opacity: 1;
+    }
+}
+.plate, .layer, .cream-layer,.candle-row,.top-cream{
+    animation-name: fallDown;
+    animation-duration: 0.8s;
+    animation-fill-mode: forwards;
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+}
+@keyframes messageReveal{
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes megaBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0);
+    box-shadow: 0 0 #ff6b6b, 0 0 #4ecdc4, 0 0 #ffe66d, 0 0 #ff9ff3, 0 0 #54a0ff
+    0 0 #ff6b6b, 0 0 #4ecdc4, 0 0 #ffe66d, 0 0 #ff9ff3, 0 0 #54a0ff;
+  }
+  30% {
+    opacity: 1;
+    /* Massive explosion spread */
+    box-shadow: 
+      -120px -150px #ff6b6b, 120px -180px #4ecdc4, -180px -80px #ffe66d, 150px -90px #ff9ff3, -80px -220px #54a0ff,
+      -200px -30px #ff6b6b, 190px -40px #4ecdc4, 30px -250px #ffe66d, -40px -180px #ff9ff3, 100px -200px #54a0ff
+      -120px -150px #ff6b6b, 120px -180px #4ecdc4, -180px -80px #ffe66d, 150px -90px #ff9ff3, -80px -220px #54a0ff,
+      -200px -30px #ff6b6b, 190px -40px #4ecdc4, 30px -250px #ffe66d, -40px -180px #ff9ff3, 100px -200px #54a0ff;
+  }
+  100% {
+    opacity: 0;
+    /* Slow drift down to the floor */
+    transform: translate(-50%, -400px) rotate(360deg);
+    box-shadow: 
+      -130px 450px #ff6b6b, 130px 480px #4ecdc4, -190px 420px #ffe66d, 160px 430px #ff9ff3, -90px 410px #54a0ff,
+      -210px 440px #ff6b6b, 200px 460px #4ecdc4, 40px 470px #ffe66d, -50px 420px #ff9ff3, 110px 450px #54a0ff,
+      -100px 430px #ff6b6b, 90px 450px #4ecdc4, -140px 460px #ffe66d, 120px 410px #ff9ff3, -30px 480px #54a0ff,
+      -170px 420px #ff6b6b, 150px 440px #4ecdc4, 60px 410px #ffe66d, -120px 460px #ff9ff3, 190px 430px #54a0ff;
+  }
+}
+/* --- Interaction States --- */
+.candle-row.out .flame {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: none;
+}
+
+/* --- Hint Text (Hidden by default, shown by JS) --- */
+.hint-text {
+  display: none; 
+  font-family: 'Gill Sans', sans-serif;
+  color: #5a3e36;
+  text-align: center;
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  font-style: italic;
+  animation: pulse 2s infinite;
+  z-index: 10;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* --- Envelope Wrapper --- */
+#envelope-wrapper {
+  display: none;
+  opacity: 0;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 30px;
+  perspective: 1000px;
+  z-index: 10;
+  transition: opacity 1s ease;
+}
+
+.gift-text {
+  font-family: 'Georgia', serif;
+  color: #5a3e36;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+/* --- Realistic Envelope --- */
+.envelope {
+  position: relative;
+  width: 180px;
+  height: 120px;
+  background: #ffffff;
+  border: 1px solid #ebebeb;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1), inset 0 0 15px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover { transform: scale(1.05); }
+
+.flap {
+  position: absolute;
+  top: 0; width: 0; height: 0;
+  border-left: 90px solid transparent;
+  border-right: 90px solid transparent;
+  border-top: 65px solid #dcdcdc;
+  transform-origin: top;
+  transition: transform 0.6s ease;
+  z-index: 3;
+}
+
+.envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+
+.pocket {
+  position: absolute;
+  bottom: 0; width: 100%; height: 100%;
+  background: #fdfdfd; 
+  border: 1px solid #eee;
+  z-index: 2;
+}
+
+.letter {
+  position: absolute;
+  top: 5px; left: 10px;
+  width: 160px; height: 100px;
+  background: #fff;
+  z-index: 1;
+  font-family: 'Georgia', serif;
+  font-size: 12px;
+  padding: 40px 10px 0;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* --- Mobile-First Full-Screen Photo --- */
+.photo-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(251, 233, 236, 0.95);
+  display: none; 
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.photo-overlay img {
+  max-width: 0%;
+  height: auto;
+  border: 4px solid white;
+  border-radius: 4px;
+  box-shadow: 0 0 50px rgba(0,0,0,0.5);
+  transition: max-width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Envelope Preview Photo (The one that pops out) */
+.photo-preview {
+  position: absolute;
+  top: 5px; left: 10px;
+  width: 160px; height: 110px;
+  z-index: 1;
+  background: transparent;
+  overflow: hidden;
+}
+
+.photo-preview img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 2px;
+}
+.envelope.open .photo-preview {
+  transform: translateY(-70px) rotate(-5deg);
+}
+.photo-overlay.active {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.photo-overlay.active img {
+  max-width: 90vw; /* Takes up screen on mobile and desktop */
+}
+.photo-content {
+    position: relative;
+    width: 90vw; /* Responsive for mobile */
+    max-width: 600px; /* Limits size on desktop */
+    animation: zoomIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.photo-content img {
+    width: 100%;
+    height: auto;
+    border: 10px solid white;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
